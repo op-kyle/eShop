@@ -9,6 +9,7 @@ public static class OrdersApi
         var api = app.MapGroup("api/orders").HasApiVersion(1.0);
 
         api.MapPut("/cancel", CancelOrderAsync);
+        api.MapGet("{orderId:int}/address", OrderAddressApi.GetOrderAddressAsync);
         api.MapPut("/ship", ShipOrderAsync);
         api.MapGet("{orderId:int}", GetOrderAsync);
         api.MapGet("/", GetOrdersByUserAsync);
