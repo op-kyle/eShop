@@ -16,6 +16,7 @@ public static class OrdersApi
         api.MapGet("/", GetOrdersByUserAsync);
         api.MapGet("/cardtypes", GetCardTypesAsync);
         api.MapPost("/draft", CreateOrderDraftAsync);
+        api.MapGet("{orderId:int}/status", OrderStatusApi.GetOrderStatusAsync);
         api.MapPost("/", CreateOrderAsync);
 
         return api;
